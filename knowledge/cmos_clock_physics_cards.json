@@ -1,0 +1,38 @@
+[
+  {
+    "id": "PHY-01",
+    "title": "CMOS 工艺角命名规范（N/P 顺序铁律）",
+    "keywords": ["fs", "sf", "ss", "ff", "tt", "corner", "工艺角", "NMOS", "PMOS"],
+    "content": "CMOS 工艺角双字母严格遵循 (NMOS, PMOS) 顺序：fs = Fast NMOS + Slow PMOS（NMOS 快、PMOS 慢）；sf = Slow NMOS + Fast PMOS；ss = Slow NMOS + Slow PMOS；ff = Fast NMOS + Fast PMOS。严禁将 fs 写成 NMOS 弱驱动！"
+  },
+  {
+    "id": "PHY-02",
+    "title": "两级反相器缓冲器（Buffer）极性与占空比偏斜机理",
+    "keywords": ["buffer", "反相器", "极性", "奇数", "偶数", "Inv1", "Inv2", "P1", "N1", "P2", "N2", "duty", "占空比"],
+    "content": "单级反相器会反转时钟极性；单处保持时钟极性必须插入偶数级反相器（典型为 2 级反相器构成同相 Buffer），或明确说明跨级总计偶数次反相。对于两级反相器 Buffer（Inv1->Inv2），前后级在 fs/sf 角下的上升/下降偏斜会部分抵消；当级间扇出与负载不对称（如 Inv2 驱动重金属线与 pixel 负载）时，需通过仿真区分调整第一级 P1/N1 还是第二级 P2/N2。"
+  },
+  {
+    "id": "PHY-03",
+    "title": "恒压开关型 CMOS 缓冲器管宽 W 与驱动电流关系",
+    "keywords": ["pn_ratio", "P/N", "PMOS", "NMOS", "驱动", "宽", "W", "尺寸", "充电"],
+    "content": "时钟缓冲器属于恒压源（VDD）直连开关而非恒流源偏置：增大管宽 W 会降低导通电阻 Ron ∝ 1/W，使瞬态充放电电流 I ∝ (W/L) 成正比增大、本级驱动增强；减小 W 会削弱本级驱动。若想增强 PMOS 驱动必须增大 PMOS 宽度，严禁出现“减小 PMOS 宽度以补偿 PMOS 驱动不足”的因果倒置。注意过大 W 会增加输入栅电容 Cgg，拖累前级驱动。"
+  },
+  {
+    "id": "PHY-04",
+    "title": "互连寄生参数 R / Cg / Cc 与 Opposite 密勒串扰区分",
+    "keywords": ["M4", "线宽", "spacing", "间距", "shielding", "屏蔽", "opposite", "耦合", "Cc", "Cg", "串扰", "long"],
+    "content": "金属互连优化必须严格区分三类寄生参数：① 加宽金属线宽主要降低串联电阻 R（有利改善长线 RC slew），但会增大对地电容 Cg；② 相邻线反向翻转（opposite）触发密勒效应，使有效线间耦合电容 Cc_eff ≈ 2 × Cc，显著调制边沿与占空比；③ 降低 Cc 必须靠增大线间距（spacing）或插入接地屏蔽线（shielding），绝不能把降 Cc 归因于单纯加宽线宽。"
+  },
+  {
+    "id": "PHY-05",
+    "title": "末端无缓冲长线 Slew 退化对占空比失真的放大效应",
+    "keywords": ["slew", "400", "buffers=0", "Level 6", "Level 7", "末端", "pixel", "长线"],
+    "content": "当末端分支缺少缓冲器（如 Level 6/7 buffers=0）驱动长金属线与像素负载时，RC 延时导致末端 Slew 急剧退化（>400 ps）。缓慢的转换边沿会成倍放大后级反相器翻转阈值（Vm）随 PVT 与串扰的漂移，直接表现为严重的占空比失真（DCD）。"
+  },
+  {
+    "id": "PHY-06",
+    "title": "跨 PVT 对立角防过补签核原则",
+    "keywords": ["125C", "-40C", "1.98V", "1.62V", "ss", "sf", "余量", "signoff", "对立角"],
+    "content": "任何针对单一极端角（如 fs / 125C / 1.98V 高占空比 >51%）的 P/N 比或驱动调整，都必须在对立角（如 ss / -40C / 1.62V 与 sf 角低占空比 <49%）重新签核，防止修复一侧超标却把另一侧余量打穿。"
+  }
+]
