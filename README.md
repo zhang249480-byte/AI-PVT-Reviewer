@@ -76,9 +76,10 @@ AI-PVT-Reviewer/
 pip install -r requirements.txt
 ```
 
-### 2. 生成脱敏公开演示数据并运行本地无 Key 自检
+### 2. 生成脱敏公开演示数据、运行自动化单元测试与本地自检
 ```bash
 python generate_demo_data.py
+python -m unittest discover -s tests -v
 python -m src.reviewer_agent --data-dir demo_data --dry-run
 ```
 
